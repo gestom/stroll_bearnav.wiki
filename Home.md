@@ -1,6 +1,8 @@
 # Stroll-bearnav
 
 Bearnav is a simple teach-and-repeat visual navigation system robust to appearance changes induced by varying illumination and naturally-occurring environment changes. It's core method is computationally efficient, it does not require camera calibration and it can learn and autonomously traverse arbitrarily-shaped paths. During the teaching phase, where the robot is driven by a human operator, the robot stores its velocities and image features visible from its on-board camera.  During autonomous navigation, the method does not perform explicit robot localisation in the 2d/3d space but it simply replays the velocities that it learned during a teaching phase, while correcting its heading relatively to the path based on its camera data. The experiments performed indicate that the proposed navigation system corrects position errors of the robot as it moves along the path. Therefore, the robot can repeatedly drive along the desired path, which was previously taught by the human operator.
+Early versions of the system proved their ability to reliably traverse polygonal trajectories indoors and outdoors during adverse illumination conditions [[1,2](#references)], in environments undergoing drastic appearance changes [[2,3](#references)] and on flying robots[[4](#references)].
+The version presented here is described in [[5](#references)] and it allows to learn arbitrary, smooth paths, is fully integrated in the ROS operating system and is available on-line in this repository.
 
 ### System working
 
@@ -14,17 +16,29 @@ During this phase, the robot is driven through the environment by a human operat
 
 ### Navigation phase
 
-During the navigation phase, the robot traverses the learned path by itself using the speeds in the *path profile* and *visual features* in the local maps. The path profile is simply 'replayed', i.e. the robot sets a relevant steering and forward velocity according to the distance traveled. The local maps are used to correct the robot heading. Videos 2 and 3 show an early version of the system
+During the navigation phase, the robot traverses the learned path by itself using the speeds in the *path profile* and *visual features* in the local maps. The path profile is simply 'replayed', i.e. the robot sets a relevant steering and forward velocity according to the distance traveled. The local maps are used to correct the robot heading. Videos 2, 3 and 4 show an early version of the system
 
 [![P3AT moving along a straight line](https://img.youtube.com/vi/cfN587IjhKw/0.jpg)](https://www.youtube.com/watch?v=cfN587IjhKw)
 
 [![MMP5 robot autonomous drive](https://img.youtube.com/vi/FEkp-f0PnAs/0.jpg)](https://www.youtube.com/watch?v=FEkp-f0PnAs)
 
+[![UAV autonomous flight](https://img.youtube.com/vi/QR5G3qubKsk/0.jpg)](https://www.youtube.com/watch?v=QR5G3qubKsk)
+
 where robots traverse a polyline-shaped path. When moving, the robot retrieves image features from a relevant map (green crosses), extracts image features from its on-board camera (blue crosses), matches them  (green/blue lines) and calculates a histogram of their horizontal distances (green). The histogram maximum is then used to steer the robot close to the learned path.
 
 ### Navigation accuracy and reliability
 
+Note that the system does not perform explicit localisation. Rather, it relies on the convergence principle [[1,2](#references)], which states that robot heading correction is sufficient to keep it near the intended path.
+The idea behind the convergence principle is simple: since the robot steers to image features, which are not in infinity, it's trajectory slowly converges to the learned one.
+The following video shows how the robot, which was placed away from its learned trajectory (in blue) slowly corrects its position. You can see that the potential robot trajectories would intersect at location with objects, which generated the image features used by the robot navigation method.
 
+[![Single-segment convergence](https://img.youtube.com/vi/rqO5maZddLY/0.jpg)](https://www.youtube.com/watch?v=rqO5maZddLY)
+
+The second video demonstrates the robot working as it traverses a closed path. You can observe that with each loop, the robot is getting closer to the learned path.
+
+[![Closed path convergence](https://img.youtube.com/vi/M2krTZCbdaY/0.jpg)](https://www.youtube.com/watch?v=M2krTZCbdaY)
+
+The principal advantage of the system is that it does not require a lot of features to be matched and thus it's robust to appearance changes.
 
 ### System implementation
 
@@ -36,15 +50,11 @@ The navigation system is implemented in Robotic Operating System (ROS), version 
 1. Map preprocessor node loads all local maps and path profile, sends them to the *navigator* node based on the traveled distance received from the *distance monitor*. 
 1. Navigator node receives the velocity profile and local feature maps. Then it matches the features from the maps to the currently visible features from the *feature extractor* node, performs the histogram voting, calculates the robot velocity and steers the robot along the path. 
 
-\begin{figure}
-\begin{center}
-	\includegraphics[width=0.85\columnwidth]{fig/system}
-	\caption{Software structure of the presented system\label{pic:system}}
-\end{center}
-\end{figure}
+![Navigation system structure.](https://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/pics/system.png) Navigation system structure and modules' communication. 
 
-All the aforementioned modules are available as C++ open source code at~\cite{github}. 
-
-
-
-
+### References
+1. T.Krajnik, L.Preucil: <b>[A simple visual navigation system with convergence property](http://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/papers/convergence.pdf)</b>European Robotics Symposium, 2008. [[bibtex](http://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/papers/convergence.bib)]
+1. T.Krajnik, J.Faigl et al.: <b>[Simple yet stable bearing-only navigation.](http://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/papers/surfnav.pdf)</b>Journal of Field Robotics, 2010. [[bibtex](http://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/papers/surfnav.bib)]
+1. T.Krajnik, S.Pedre, L.Preucil: <b>[Monocular navigation for long-term autonomy](http://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/papers/longterm.pdf)</b> 16th International Conference on Advanced Robotics (ICAR), 2013 [[bibtex](http://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/papers/longterm.bib)]
+1. T.Krajnik, M.Nitsche et al: <b>[A simple visual navigation system for an UAV](http://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/papers/uav.pdf)</b> 9th International Multi-Conference on Systems, Signals and Devices (SSD), 2012 [[bibtex](http://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/papers/uav.bib)]
+1. F.Majer, L.Halodova, T.Krajnik: <b>[A precise teach and repeat visual navigation system based on the convergence theorem](http://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/papers/pair.pdf)</b>Student Conference on Planning in Artificial Intelligence and Robotics (PAIR), 2017 (in review) [[bibtex](http://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/papers/pair.bib)]
