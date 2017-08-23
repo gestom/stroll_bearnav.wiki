@@ -6,22 +6,25 @@ Bearnav is a simple teach-and-repeat visual navigation system robust to appearan
 
 The navigation system works in two steps: teach and repeat. During the learning phase, a robot is guided by an operator along a path, which is the robot supposed to autonomously navigate in the repeat phase. When learning, the robot extracts salient features from its on-board camera image and stores its current traveled distance and velocity. During autonomous navigation, the robot sets its velocity according to the traveled distance and compares the currently detected and previously mapped features to correct its heading. 
 
-\subsection{Learning (mapping) phase}
+### Mapping phase
 
 During this phase, the robot is driven through the environment by a human operator. The robot continuously measures the distance it traveled and whenever the operator changes the forward or angular velocity, the robot saves the current distance and the updated velocity values, a.k.a `path profile'. Additionally, the robot continuously extracts image features from its on-board camera image and every 0.2~m, it saves the currently detected image features in a local map, which is indexed by the current distance the robot traveled.
 
-\subsection{Navigation phase}
+### Navigation phase
 
-During the navigation phase, the robot traverses the learned path by itself using the speeds in the `path profile' and visual features in the local maps. The path profile is simply `replayed', i.e. the robot sets a relevant steering and forward velocity according to the distance traveled. The local maps are used to correct the robot heading. Figure and video 1 shows an early version of the system: 
+During the navigation phase, the robot traverses the learned path by itself using the speeds in the `path profile' and visual features in the local maps. The path profile is simply `replayed', i.e. the robot sets a relevant steering and forward velocity according to the distance traveled. The local maps are used to correct the robot heading Figure and video 1 shows an early version of the system
 
+[![MMP5 robot autonomous drive](https://img.youtube.com/vi/FEkp-f0PnAs/0.jpg)](https://www.youtube.com/watch?v=FEkp-f0PnAs)
 
+where an MMP-5 robot traverses a polyline-shaped path. When moving, the robot retrieves image features from a relevant map (green crosses), extracts image features from its on-board camera (blue crosses), matches them  (green/blue lines) and calculates a histogram of their horizontal distances (green). The histogram maximum is then used to steer the robot close to the learned path.
 
-At the start of this phase, the robot loads the path profile and it creates a distance-indexed list of the local maps containing the image features. Then, it sets its forward and angular velocity according to the first entry of the path profile and it loads the first local map containing data about image features visible at the start of the path. As the robot moves forwards, it extracts image features from its onboard camera image and matches them to the ones loaded from the local map.  The differences of the horizontal image coordinates of the matched features (i.e. the positions of the features in the camera image relative to the positions of the features in the pre-loaded map) are processed by a histogram voting method. The maximum of the histogram indicates the most frequent difference in the horizontal positions of the features, which corresponds to the shift of the image that was acquired during the mapping phase relative to the image that is currently visible from the onboard camera.
-This difference is then used to calculate a corrective steering speed, which is added to the speed from the velocity profile. If the histogram voting results in inconclusive results due to the low number of features extracted, e.g. when the robot faces a featureless wall, the camera image is over- or under-exposed, etc., the corrective angular speed is not added to the one from the velocity profile. Thus, in case the visual information is not sufficient to determine the heading, the robot simply steers according to the path profile data. 
-As the robot proceeds forwards along the taught path, it continuously monitors its traveled distance, loads local maps and path profile data that correspond to this distance and repeats the steps described above. 
-Thus, the path profile allows the robot to steer approximately in the same way as during the teaching phase, and the image matching corrects the robot heading whenever it deviates from the intended path.
+### System implementation
 
-\subsection{System implementation}
+The navigation system is implemented in Robotic Operating System (ROS), version Kinetic. It requires that the robot hardware publishes #/odom#, #/joy# and #/image# topics and listens to the #/cmd# topic.
+
+#### Feature extraction
+
+#### Feature extraction
 
 The navigation system was implemented in Robotic Operating System (Ros), version Kinetic. 
 The system structure is shown in Figure~\ref{pic:system}.
