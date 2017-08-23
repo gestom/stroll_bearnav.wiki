@@ -50,7 +50,7 @@ The navigation system is implemented in Robotic Operating System (ROS), version 
 1. Map preprocessor node loads all local maps and path profile, sends them to the *navigator* node based on the traveled distance received from the *distance monitor*. 
 1. Navigator node receives the velocity profile and local feature maps. Then it matches the features from the maps to the currently visible features from the *feature extractor* node, performs the histogram voting, calculates the robot velocity and steers the robot along the path. 
 
-![Navigation system structure.](https://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/pics/system.png) Navigation system structure and modules' communication. 
+![Navigation system structure.](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/system.png) Navigation system structure and modules' communication. 
 
 ### References
 1. T.Krajnik, L.Preucil: <b>[A simple visual navigation system with convergence property](http://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/papers/convergence.pdf)</b>European Robotics Symposium, 2008. [[bibtex](http://raw.githubusercontent.com/wiki/gestom/stroll-bearnav/papers/convergence.bib)]
