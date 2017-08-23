@@ -8,41 +8,33 @@ The navigation system works in two steps: teach and repeat. During the learning 
 
 ### Mapping phase
 
-During this phase, the robot is driven through the environment by a human operator. The robot continuously measures the distance it traveled and whenever the operator changes the forward or angular velocity, the robot saves the current distance and the updated velocity values, a.k.a `path profile'. Additionally, the robot continuously extracts image features from its on-board camera image and every 0.2~m, it saves the currently detected image features in a local map, which is indexed by the current distance the robot traveled. Video 1 shows an early version of the system while learning. Note the image features detected in the on-board camera image of the robot.
+During this phase, the robot is driven through the environment by a human operator. The robot continuously measures the distance it traveled and whenever the operator changes the forward or angular velocity, the robot saves the current distance and the updated velocity values, a.k.a *path profile*. Additionally, the robot continuously extracts image features from its on-board camera image and every 0.2~m, it saves the currently detected image features in a local map, which is indexed by the current distance the robot traveled. Video 1 shows an early version of the system while learning. Note the image features detected in the on-board camera image of the robot.
 
 [![Bearnav learning](https://img.youtube.com/vi/pXrnS68fY_k/0.jpg)](https://www.youtube.com/watch?v=pXrnS68fY_k)
 
 ### Navigation phase
 
-During the navigation phase, the robot traverses the learned path by itself using the speeds in the `path profile' and visual features in the local maps. The path profile is simply `replayed', i.e. the robot sets a relevant steering and forward velocity according to the distance traveled. The local maps are used to correct the robot heading. Videos 2 and 3 show an early version of the system
-
-[![MMP5 robot autonomous drive](https://img.youtube.com/vi/FEkp-f0PnAs/0.jpg)](https://www.youtube.com/watch?v=FEkp-f0PnAs)
+During the navigation phase, the robot traverses the learned path by itself using the speeds in the *path profile* and *visual features* in the local maps. The path profile is simply 'replayed', i.e. the robot sets a relevant steering and forward velocity according to the distance traveled. The local maps are used to correct the robot heading. Videos 2 and 3 show an early version of the system
 
 [![P3AT moving along a straight line](https://img.youtube.com/vi/cfN587IjhKw/0.jpg)](https://www.youtube.com/watch?v=cfN587IjhKw)
 
-where a robot traverses a polyline-shaped path. When moving, the robot retrieves image features from a relevant map (green crosses), extracts image features from its on-board camera (blue crosses), matches them  (green/blue lines) and calculates a histogram of their horizontal distances (green). The histogram maximum is then used to steer the robot close to the learned path.
+[![MMP5 robot autonomous drive](https://img.youtube.com/vi/FEkp-f0PnAs/0.jpg)](https://www.youtube.com/watch?v=FEkp-f0PnAs)
+
+where robots traverse a polyline-shaped path. When moving, the robot retrieves image features from a relevant map (green crosses), extracts image features from its on-board camera (blue crosses), matches them  (green/blue lines) and calculates a histogram of their horizontal distances (green). The histogram maximum is then used to steer the robot close to the learned path.
+
+### Navigation accuracy and reliability
+
+
 
 ### System implementation
 
-The navigation system is implemented in Robotic Operating System (ROS), version Kinetic. It requires that the robot hardware publishes #/odom#, #/joy# and #/image# topics and listens to the #/cmd# topic.
+The navigation system is implemented in Robotic Operating System (ROS), version Kinetic. It requires that the robot hardware publishes */odom*, */joy* and */image* topics and listens to the */cmd* topic. The system composes of several nodes:
 
-#### Feature extraction
-
-#### Feature extraction
-
-The navigation system was implemented in Robotic Operating System (Ros), version Kinetic. 
-The system structure is shown in Figure~\ref{pic:system}.
-The \textit{feature extraction} node extracts image features from the robot camera and passes them to the \textit{mapping} and \textit{navigator} nodes.
-The \textit{distance monitor} node receives data from robot odometry and measures travelled distance, also sends special messages every time the robot passes a given distance, which is used by the \textit{mapping node}, see Section~\ref{sec:map}.
-The \textit{mapper} node receives features from the \textit{feature extraction} node and saves them into local map when it receives the aforementioned message from the \textit{distance monitor} node. It also saves the path profile. 
-The \textit{map preprocessor} node loads all local maps and path profile, and then sends them to the \textit{navigator} node based on the travelled distance received from the \textit{distance monitor}. 
-The \textit{navigator} node receives the velocity profile and local feature maps and it matches the features from the maps to the currently visible features from the \textit{feature extraction} node.
-It performs the histogram voting described in Section~\ref{sec:navi}, calculates the robot velocity and steers the robot along the path. 
-
-All the aforementioned modules were implemented as ROS action servers with dynamically reconfigurable parameters, so the robot operator can change their parameters during runtime or activate and deactivate the modules in case they are not necessary to run during the teaching or replay phase. 
-Action servers also provide the operator with feedback, that shows the current state of the system.
-Thus, the operator can see the currently used map, path profile data, number of visible image features, results of the histogram voting method etc.
-For future work, we would like to extend the system to work as an executor.
+1. Feature extractor node extracts image features from the robot camera and passes them to the *mapping* and *navigator* nodes.
+1. Distance monitor node receives data from robot odometry, measures traveled distance and notifies the mapper node to create an additional map every time a given distance was traveled.
+1. Mapper node receives features from the *feature extractor* node and saves them into local map whenever it receives the aforementioned message from the *distance monitor* node. It also saves the path *profile*.
+1. Map preprocessor node loads all local maps and path profile, sends them to the *navigator* node based on the traveled distance received from the *distance monitor*. 
+1. Navigator node receives the velocity profile and local feature maps. Then it matches the features from the maps to the currently visible features from the *feature extractor* node, performs the histogram voting, calculates the robot velocity and steers the robot along the path. 
 
 \begin{figure}
 \begin{center}
