@@ -54,6 +54,8 @@ The navigation system is implemented in Robotic Operating System (ROS), version 
 
 ![Navigation system structure.](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/system.png) Navigation system structure and modules' communication. 
 
+A detailed system description is provided in [[5](#references)].
+
 ### References
 1. T.Krajnik, L.Preucil: <b>[A simple visual navigation system with convergence property.](http://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/papers/convergence.pdf)</b>In European Robotics Symposium, 2008. [[bibtex](http://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/files/convergence.bib)]
 1. T.Krajnik, J.Faigl et al.: <b>[Simple yet stable bearing-only navigation.](http://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/papers/surfnav.pdf)</b> Journal of Field Robotics, 2010. [[bibtex](http://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/files/surfnav.bib)]
