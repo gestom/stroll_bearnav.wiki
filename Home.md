@@ -56,6 +56,15 @@ The navigation system is implemented in Robotic Operating System (ROS), version 
 
 A detailed system description is provided in [[5](#references)].
 
+### Experiments
+
+The experimental evaluation consists of 4 different experiments performed with 2 different robotic platforms. The aim of the first experiment was to demonstrate that without the visual feedback or path profile information, the robot is not able to repeat the taught path. The second experiment, which is performed under an external localisation system, demonstrates the accuracy of the motion model established in convergence and the ability of a minimalistic robotic platform to converge to the taught trajectory during multiple traversals of the intended path. The fourth experiment demonstrates the trajectory convergence in challenging outdoor conditions including night. Finally, the sixth experimental trial demonstrates that the system is able to traverse long paths through diverse environment.
+
+Rosbags and supporting data for repeatability of experiments are available at:
+https://drive.google.com/drive/folders/0Bzbx1Szog6IKZTdhMTNzQ0ZiQlU?usp=sharing
+
+Directory is divided based on experiments except for the first, which is proof of concept. In that we want to demonstrate functioning of our system. 
+
 ### References
 1. T.Krajnik, L.Preucil: <b>[A simple visual navigation system with convergence property.](http://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/papers/convergence.pdf)</b>In European Robotics Symposium, 2008. [[bibtex](http://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/files/convergence.bib)]
 1. T.Krajnik, J.Faigl et al.: <b>[Simple yet stable bearing-only navigation.](http://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/papers/surfnav.pdf)</b> Journal of Field Robotics, 2010. [[bibtex](http://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/files/surfnav.bib)]
