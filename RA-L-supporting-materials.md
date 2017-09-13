@@ -39,5 +39,11 @@ Figure 4 shows the change of position error based on traversed loops.
 
 This trial was performed in a larger hall which means that the average distance of landmarks is bigger. The difference in distance causes slower convergence of the robot trajectory. Furthermore, the start and end of the taught path is not the same, therefore the robot starts with an error during subsequent path traversals. The Figure 3 shows that the first part of the repeated path is slightly displaced from the taught one. 
 
-Similarly to the first trial, the error evolution shows the error reduction is slower during traversal of the straight segments of the taught path than in the semi-circular path segments.
+Similarly to the first trial, the error evolution shows the error reduction is slower during traversal of the straight segments of the taught path than in the semi-circular path segments. The robot reliably traversed over 700 m, reducing the initial ∼1 m position error below ∼0.1 m.
+
+### System robustness
+
+This experiment demonstrates the ability of the system to deal with uneven terrain and variable illumination. For this experiment we use the CAMELEON platform. There are three trials in this experiment that have the same path at Hostibejk hill near Prague but they differ in daytime. One is performed during the day the others during the night. For the first trial, we created the map in a clear sky weather and let the robot autonomously drive one month later during a cloudy day. In the second trial we attached a 4000 lumen searchlight to the robot. During the night, the trial was free of any artificial light. For the third trial the environment changed because at this time the path was partially illuminated, because three of the local street lamps were repaired in the meantime. For all three trials we displaced the robot by 1.5m and let it traverse 7 times. The robotic platform with imperfect odometry, and equipped with an uncalibrated camera working in low-visibility conditions reliably traversed over 1.2 km, reducing the initial position error to ∼0.2–0.3 m. The Figure 5 depicts the position error change over traversed loops.
+
+ <img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/outdoor_0_error.png" width="460">
 
