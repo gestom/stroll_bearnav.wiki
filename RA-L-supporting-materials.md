@@ -11,7 +11,7 @@ To evaluate that the system can correct position errors, we have taught the CAME
 
 To demonstrate the interplay between the path profile and vision-based correction, we let the robot autonomously drive using these combinations:Vision-only, Path profile-only, and their combination. For the first two combinations the robot diverged from the taught path. For their combination we wanted to check if the robot can correct position errors that arise during navigation, we put the robot ~1.5m away from the taught path. Reasoning for this is that combination of vision and path profile information allows the robot to suppress the error, unlike when the robot uses the information separately. Figure 1 shows the position error convergence or divergence based on what the robot uses for autonomous drive.
 
-<img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/error.png" width="320">
+<img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/error.png" width="360">
 
 
 ### Position error model verification
@@ -20,7 +20,11 @@ The indoor experiments compare the real system behavior with the model. We used 
 
 <img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_0_paths.png" width="360">
 
-The robot tracking and its vision is shown in video 1/2.
+The robot tracking is shown in video 1.
+
+The vision and feature matching is shown in image 1.
+
+<img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/navigation_matches_zenger.png" width="240">
 
 Figure 2 shows the convergence of the robot position during the autonomous traversals. 
 
@@ -47,3 +51,4 @@ This experiment demonstrates the ability of the system to deal with uneven terra
 
  <img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/outdoor_0_error.png" width="460">
 
+Rosbags for day and trials are available at [Google disc](https://drive.google.com/drive/folders/0Bzbx1Szog6IKSGpZSEZiWDdKNmc).
