@@ -13,34 +13,20 @@ To demonstrate the interplay between the path profile and vision-based correctio
 
 ### Position error model verification (Section 4C of RA-L 17-0862)
 
-The indoor experiments compare the real system behaviour with the model. We used the MMP-5 robot platform equipped with a circular marker, which allows tracking of the robot position. The platform has no odometric system and is equipped with a low resolution, uncalibrated camera. In the first trial, we guided the robot along an oval-shaped path. Then, we displaced the robot 1~m away from the path start and let it autonomously drive 20 times while recording its position with the circular marker. Figure 2 shows the robot trajectory, which slowly converges to the mapped path.
+The indoor experiments compare the real system behaviour with the mathematical model of its position error. We used the MMP-5 robot platform equipped with a circular marker, which allows tracking of the robot position. The platform has no odometric system and is equipped with a low resolution, uncalibrated camera. In the first trial, we guided the robot along an oval-shaped path. Then, we displaced the robot 1~m away from the path start and let it autonomously drive several times while recording its position with the circular marker. Videos 1 and 2  show the robot trajectory, view from the robot and matched features.
 
-<img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_0_paths.png" width="360">
+[![First indoor experiment](img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_0_paths.png)](https://youtu.be/AKg1950j1Ok)
+<b>External and onboard view of the first indoor experiment.</b>
 
-The robot tracking is shown in video 1.
+The error evolution confirms the mathematical model presented in the paper. On the straight segments, the position error stabilises and it diminishes again when the robot traverses the semi-circular path segments.
+The rosbags for repeatability of this trial are available at [Google drive](https://drive.google.com/drive/folders/0Bzbx1Szog6IKRkU3TGFSQmoxRWs). 
 
-The vision and feature matching are shown in image 1.
-
-<img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/navigation_matches_zenger.png" width="240">
-
-Figure 2 shows the convergence of the robot position during the autonomous traversals. 
-
-<img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_0_error.png" width="420">
-
-The error evolution confirms the mathematical model presented in the paper. On the straight segments, the position error stabilises and it starts to diminish once again when the robot traverses the semi-circular path segments.
-The rosbags for repeatability of this trial are available at [Google disc](https://drive.google.com/drive/folders/0Bzbx1Szog6IKRkU3TGFSQmoxRWs).
-
-In the second trial, we guided the robot along an eight-shaped path, and let it traverse the path 19 times. For this experiment, we also used the MMP-5 robot platform equipped with a marker. The figures 3 shows the convergence of the robot traversed path to the taught path.
-
-<img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_1_paths.png" width="420">
-
-Figure 4 shows the change of position error based on traversed loops.
-  
-<img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_1_error.png" width="460">
+In the second indoor trial, we guided the robot along an eight-shaped path, and let it traverse the path several times as well. Figure 3 demonstrates the convergence of the robot traversed path (green) to the path taught (red).
 
 This trial was performed in a larger hall which means that the average distance of landmarks is bigger. The difference in distance causes slower convergence of the robot trajectory. Furthermore, the start and end of the taught path are not the same, therefore the robot starts with an error during subsequent path traversals. The Figure 3 shows that the first part of the repeated path is slightly displaced from the taught one. 
 
-Similarly to the first trial, the error evolution shows the error reduction is slower during traversal of the straight segments of the taught path than in the semi-circular path segments. The robot reliably traversed over 700 m, reducing the initial ∼1 m position error below ∼0.1 m.
+[![Second indoor experiment](img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_0_paths.png)](https://youtu.be/AKg1950j1Ok)
+<b>Second indoor experiment - taught path in red, autonomously traversed in green.</b>
 
 ### System robustness
 
