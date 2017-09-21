@@ -25,14 +25,14 @@ In the second indoor trial, we guided the robot along an eight-shaped path, and 
 
 This trial was performed in a larger hall which means that the average distance of landmarks is bigger. The difference in distance causes slower convergence of the robot trajectory. Furthermore, the start and end of the taught path are not the same, therefore the robot starts with an error during subsequent path traversals. The Figure 3 shows that the first part of the repeated path is slightly displaced from the taught one. 
 
-[![Second indoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_1.jpg)](https://youtu.be/cbGFxMIwoyM)]
+[![Second indoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_1.jpg)](https://youtu.be/cbGFxMIwoyM)
 <b>Second indoor experiment - taught path in red, autonomously traversed in green.</b>
 
 ### System robustness (Section 4D of RA-L 17-0862)
 
 This experiments demonstrated the ability of the system to deal with uneven terrain and variable illumination. For these, we use the CAMELEON platform. There are three trials in this experiment that have the same path at Hostibejk hill near Prague, but they differ in the daytime when they were performed. The first set of trials was performed during the day, the second during evening and the third at nights. For the first trial, we created the map in a clear sky weather and let the robot autonomously drive one month later during a cloudy day. In the second trial, we attached a 4000-lumen searchlight to the robot and let it illuminate the scene by itself.
 
-[![Night outdoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/night_0.jpg)](https://www.youtube.com/watch?v=XR5RzPOBX_]
+[![Night outdoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/night_0.jpg)](https://www.youtube.com/watch?v=XR5RzPOBX_)
 <b>Night outdoor experiment.</b>
 
 In these trials, we displaced the robot by 1.5m and let it traverse the parh 7 times. The robotic platform with imperfect odometry, and equipped with an uncalibrated camera working in low-visibility conditions reliably traversed over 1.2 km, reducing the initial position error to ∼0.2–0.3 m - see the paper for details.
