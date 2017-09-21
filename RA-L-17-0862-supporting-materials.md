@@ -1,7 +1,10 @@
-## Version
+## Software version
+
 The software version used for the experiments in paper RA-L 17-0862 is from the 30th April 2017 (commit 0f2a2009ee309af6b008523d7d4d7265808efc60)
 
 ## Experiments
+
+Here, we provide additional information about the experiments in RA-L 17-0862.
 
 ### Proof of concept (Section 4B of RA-L 17-0862)
 
@@ -31,7 +34,6 @@ This trial was performed in a larger hall which means that the average distance 
 ### System robustness (Section 4D of RA-L 17-0862)
 
 This experiments demonstrated the ability of the system to deal with uneven terrain and variable illumination. For these, we use the CAMELEON platform. There are three trials in this experiment that have the same path at Hostibejk hill near Prague, but they differ in the daytime when they were performed. The first set of trials was performed during the day, the second during evening and the third at nights. For the first trial, we created the map in a clear sky weather and let the robot autonomously drive one month later during a cloudy day. In the second trial, we attached a 4000-lumen searchlight to the robot and let it illuminate the scene by itself.
-
 
 [![Night outdoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/outdoor_0.jpg)](https://www.youtube.com/watch?v=XR5RzPOBX_8)
 <b>Night outdoor experiment.</b>
