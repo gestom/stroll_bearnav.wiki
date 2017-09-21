@@ -25,7 +25,7 @@ In the second indoor trial, we guided the robot along an eight-shaped path, and 
 
 This trial was performed in a larger hall which means that the average distance of landmarks is bigger. The difference in distance causes slower convergence of the robot trajectory. Furthermore, the start and end of the taught path are not the same, therefore the robot starts with an error during subsequent path traversals. The Figure 3 shows that the first part of the repeated path is slightly displaced from the taught one. 
 
-[![Second indoor experiment](img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_0_paths.png)](https://youtu.be/AKg1950j1Ok)
+[![Second indoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_0_paths.png)](https://youtu.be/AKg1950j1Ok)]
 <b>Second indoor experiment - taught path in red, autonomously traversed in green.</b>
 
 ### System robustness
