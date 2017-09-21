@@ -1,20 +1,17 @@
 ## Version
-Version used for our paper (IEEE RA-L 17-0862) is from the 30th April 2017. 
+The software version used for the experiments in paper RA-L 17-0862 is from the 30th April 2017 (commit 0f2a2009ee309af6b008523d7d4d7265808efc60)
 
 ## Experiments
 
-### Proof of concept
-To evaluate that the system can correct position errors, we have taught the CAMELEON platform a closed path in the outdoor environment in the Czech Technical University campus.
+### Proof of concept (Section 4B of RA-L 17-0862)
 
-<img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/Campus_proof.png" width="540">
+To evaluate that the system can correct position errors, we have taught the CAMELEON platform a closed path at the yard of the Charles Square CTU campus.
 
+![https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/Campus_proof.png](Robot path in the proof-of-concept experiment)
 
-To demonstrate the interplay between the path profile and vision-based correction, we let the robot autonomously drive using these combinations: Vision-only, Path profile-only, and their combination. For the first two combinations, the robot diverged from the taught path. For their combination we wanted to check if the robot can correct position errors that arise during navigation, we put the robot ~1.5m away from the taught path. The reasoning for this is that combination of vision and path profile information allows the robot to suppress the error, unlike when the robot uses the information separately. Figure 1 shows the position error convergence or divergence based on what the robot uses for an autonomous drive.
+To demonstrate the interplay between the path profile and vision-based correction, we let the robot autonomously drive using vision and local maps only, then using only odometric info, and both of these combinations. When using only vision or only odometry, the robot diverged from the taught path. Since we hypothesised that the combination of odometric information and vision can suppress position errors, we put the robot ~1.5m away from the taught path and let it traverse the path repeatedly. The results are reported in the paper. 
 
-<img src="https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/error.png" width="360">
-
-
-### Position error model verification
+### Position error model verification (Section 4C of RA-L 17-0862)
 
 The indoor experiments compare the real system behaviour with the model. We used the MMP-5 robot platform equipped with a circular marker, which allows tracking of the robot position. The platform has no odometric system and is equipped with a low resolution, uncalibrated camera. In the first trial, we guided the robot along an oval-shaped path. Then, we displaced the robot 1~m away from the path start and let it autonomously drive 20 times while recording its position with the circular marker. Figure 2 shows the robot trajectory, which slowly converges to the mapped path.
 
