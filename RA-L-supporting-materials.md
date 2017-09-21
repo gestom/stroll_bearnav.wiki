@@ -32,6 +32,7 @@ This trial was performed in a larger hall which means that the average distance 
 
 This experiments demonstrated the ability of the system to deal with uneven terrain and variable illumination. For these, we use the CAMELEON platform. There are three trials in this experiment that have the same path at Hostibejk hill near Prague, but they differ in the daytime when they were performed. The first set of trials was performed during the day, the second during evening and the third at nights. For the first trial, we created the map in a clear sky weather and let the robot autonomously drive one month later during a cloudy day. In the second trial, we attached a 4000-lumen searchlight to the robot and let it illuminate the scene by itself.
 
+
 [![Night outdoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/outdoor_0.jpg)](https://www.youtube.com/watch?v=XR5RzPOBX_)
 <b>Night outdoor experiment.</b>
 
