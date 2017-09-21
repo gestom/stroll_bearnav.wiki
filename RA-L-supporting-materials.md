@@ -7,7 +7,7 @@ The software version used for the experiments in paper RA-L 17-0862 is from the 
 
 To evaluate that the system can correct position errors, we have taught the CAMELEON platform a closed path at the yard of the Charles Square CTU campus.
 
-![https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/Campus_proof.png](Robot path in the proof-of-concept experiment)
+![Robot path in the proof-of-concept experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/Campus_proof.png)
 
 To demonstrate the interplay between the path profile and vision-based correction, we let the robot autonomously drive using vision and local maps only, then using only odometric info, and both of these combinations. When using only vision or only odometry, the robot diverged from the taught path. Since we hypothesised that the combination of odometric information and vision can suppress position errors, we put the robot ~1.5m away from the taught path and let it traverse the path repeatedly. The results are reported in the paper. 
 
