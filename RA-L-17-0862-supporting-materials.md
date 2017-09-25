@@ -18,8 +18,8 @@ To demonstrate the interplay between the path profile and vision-based correctio
 
 The indoor experiments compare the real system behaviour with the mathematical model of its position error. We used the MMP-5 robot platform equipped with a circular marker, which allows tracking of the robot position. The platform has no odometric system and is equipped with a low resolution, uncalibrated camera. In the first trial, we guided the robot along an oval-shaped path. Then, we displaced the robot 1~m away from the path start and let it autonomously drive several times while recording its position with the circular marker. Videos 1 and 2  show the robot trajectory, view from the robot and matched features.
 
-[![First indoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_0.jpg)](https://youtu.be/AKg1950j1Ok)
-<b>External and onboard view of the first indoor experiment.</b>
+[![First indoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_0.jpg)](https://youtu.be/1ATh0FF48Ao)
+<b>External and onboard view of the first indoor experiment - mapping in red and first three repeats in green.</b>
 
 The error evolution confirms the mathematical model presented in the paper. On the straight segments, the position error stabilises and it diminishes again when the robot traverses the semi-circular path segments.
 The rosbags for repeatability of this trial are available at [Google drive](https://drive.google.com/drive/folders/0Bzbx1Szog6IKRkU3TGFSQmoxRWs). 
