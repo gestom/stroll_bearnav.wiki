@@ -19,7 +19,7 @@ To demonstrate the interplay between the path profile and vision-based correctio
 The indoor experiments compare the real system behaviour with the mathematical model of its position error. We used the MMP-5 robot platform equipped with a circular marker, which allows tracking of the robot position. The platform has no odometric system and is equipped with a low resolution, uncalibrated camera. In the first trial, we guided the robot along an oval-shaped path. Then, we displaced the robot 1~m away from the path start and let it autonomously drive several times while recording its position with the circular marker. Videos 1 and 2  show the robot trajectory, view from the robot and matched features.
 
 [![First indoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_0.jpg)](https://youtu.be/1ATh0FF48Ao)
-<b>Click for a video: External and onboard view of the first indoor experiment setup - mapping in red and first three repeats in green.</b>
+<b>Click for a video of the external and onboard view of the first indoor experiment setup - mapping in red and first three repeats in green.</b>
 
 The error evolution confirms the mathematical model presented in the paper. On the straight segments, the position error stabilises and it diminishes again when the robot traverses the semi-circular path segments.
 The video of this trial, and rosbags+videos of two short tests are available at [Google drive](https://drive.google.com/drive/folders/0Bzbx1Szog6IKRkU3TGFSQmoxRWs). 
@@ -28,8 +28,8 @@ In the second indoor trial, we guided the robot along an eight-shaped path, and 
 
 This trial was performed in a larger hall which means that the average distance of landmarks is bigger. The difference in distance causes slower convergence of the robot trajectory. Furthermore, the start and end of the taught path are not the same, therefore the robot starts with an error during subsequent path traversals. The Figure 3 shows that the first part of the repeated path is slightly displaced from the taught one. 
 
-[![Second indoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_1.jpg)](https://youtu.be/cbGFxMIwoyM)
-<b>Click for video: Second indoor experiment - taught path in red, autonomously traversed path in green.</b>
+[![Second indoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_1.jpg)](https://youtu.be/aEMa03LRVDw)
+<b>Click for video of the second indoor experiment - taught path in red, autonomously traversed path in green.</b>
 
 ### System robustness (Section 4D of RA-L 17-0862)
 
