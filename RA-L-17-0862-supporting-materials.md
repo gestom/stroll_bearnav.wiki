@@ -22,7 +22,7 @@ The indoor experiments compare the real system behaviour with the mathematical m
 <b>Click for a video: External and onboard view of the first indoor experiment setup - mapping in red and first three repeats in green.</b>
 
 The error evolution confirms the mathematical model presented in the paper. On the straight segments, the position error stabilises and it diminishes again when the robot traverses the semi-circular path segments.
-The rosbags for repeatability of this trial are available at [Google drive](https://drive.google.com/drive/folders/0Bzbx1Szog6IKRkU3TGFSQmoxRWs). 
+The video of this trial, and rosbags+videos of two short tests are available at [Google drive](https://drive.google.com/drive/folders/0Bzbx1Szog6IKRkU3TGFSQmoxRWs). 
 
 In the second indoor trial, we guided the robot along an eight-shaped path, and let it traverse the path several times as well. Figure 3 demonstrates the convergence of the robot traversed path (green) to the path taught (red).
 
@@ -40,4 +40,4 @@ This experiments demonstrated the ability of the system to deal with uneven terr
 
 In these trials, we displaced the robot by 1.5m and let it traverse the path 7 times. The robotic platform with imperfect odometry, and equipped with an uncalibrated camera working in low-visibility conditions reliably traversed over 1.2 km, reducing the initial position error to ∼0.2–0.3 m - see the paper for details.
 
-Rosbags for these trials are available at [Google drive](https://drive.google.com/drive/folders/0Bzbx1Szog6IKSGpZSEZiWDdKNmc).
+Rosbags of these trials are available at [Google drive](https://drive.google.com/drive/folders/0Bzbx1Szog6IKSGpZSEZiWDdKNmc).
