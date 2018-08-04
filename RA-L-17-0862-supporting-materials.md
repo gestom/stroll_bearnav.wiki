@@ -1,7 +1,11 @@
-## Version
+## Software version
+
 The software version used for the experiments in paper RA-L 17-0862 is from the 30th April 2017 (commit 0f2a2009ee309af6b008523d7d4d7265808efc60)
 
 ## Experiments
+
+In this page, we provide additional information about the experiments in RA-L 17-0862.
+Datasets documenting the following experiments are available at [Google drive](https://drive.google.com/open?id=0Bzbx1Szog6IKZTdhMTNzQ0ZiQlU).
 
 ### Proof of concept (Section 4B of RA-L 17-0862)
 
@@ -15,27 +19,24 @@ To demonstrate the interplay between the path profile and vision-based correctio
 
 The indoor experiments compare the real system behaviour with the mathematical model of its position error. We used the MMP-5 robot platform equipped with a circular marker, which allows tracking of the robot position. The platform has no odometric system and is equipped with a low resolution, uncalibrated camera. In the first trial, we guided the robot along an oval-shaped path. Then, we displaced the robot 1~m away from the path start and let it autonomously drive several times while recording its position with the circular marker. Videos 1 and 2  show the robot trajectory, view from the robot and matched features.
 
-[![First indoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_0.jpg)](https://youtu.be/AKg1950j1Ok)
-<b>External and onboard view of the first indoor experiment.</b>
+[![First indoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_0.jpg)](https://youtu.be/1ATh0FF48Ao)
+<b>Click for a video of the external and onboard view of the first indoor experiment setup - mapping in red and first three repeats in green.</b>
 
 The error evolution confirms the mathematical model presented in the paper. On the straight segments, the position error stabilises and it diminishes again when the robot traverses the semi-circular path segments.
-The rosbags for repeatability of this trial are available at [Google drive](https://drive.google.com/drive/folders/0Bzbx1Szog6IKRkU3TGFSQmoxRWs). 
 
 In the second indoor trial, we guided the robot along an eight-shaped path, and let it traverse the path several times as well. Figure 3 demonstrates the convergence of the robot traversed path (green) to the path taught (red).
 
 This trial was performed in a larger hall which means that the average distance of landmarks is bigger. The difference in distance causes slower convergence of the robot trajectory. Furthermore, the start and end of the taught path are not the same, therefore the robot starts with an error during subsequent path traversals. The Figure 3 shows that the first part of the repeated path is slightly displaced from the taught one. 
 
-[![Second indoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_1.jpg)](https://youtu.be/cbGFxMIwoyM)
-<b>Second indoor experiment - taught path in red, autonomously traversed in green.</b>
+[![Second indoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_1.jpg)](https://youtu.be/aEMa03LRVDw)
+<b>Click for video of the second indoor experiment - taught path in red, autonomously traversed path in green.</b>
 
 ### System robustness (Section 4D of RA-L 17-0862)
 
 This experiments demonstrated the ability of the system to deal with uneven terrain and variable illumination. For these, we use the CAMELEON platform. There are three trials in this experiment that have the same path at Hostibejk hill near Prague, but they differ in the daytime when they were performed. The first set of trials was performed during the day, the second during evening and the third at nights. For the first trial, we created the map in a clear sky weather and let the robot autonomously drive one month later during a cloudy day. In the second trial, we attached a 4000-lumen searchlight to the robot and let it illuminate the scene by itself.
 
+[![Night outdoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/outdoor_0.jpg)](https://www.youtube.com/watch?v=XR5RzPOBX_8)
+<b>Click for video: One of the night outdoor experimental trials.</b>
 
-[![Night outdoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/outdoor_0.jpg)](https://www.youtube.com/watch?v=XR5RzPOBX_)
-<b>Night outdoor experiment.</b>
+In these trials, we displaced the robot by 1.5m and let it traverse the path 7 times. The robotic platform with imperfect odometry, and equipped with an uncalibrated camera working in low-visibility conditions reliably traversed over 1.2 km, reducing the initial position error to ∼0.2–0.3 m - see the paper for details.
 
-In these trials, we displaced the robot by 1.5m and let it traverse the parh 7 times. The robotic platform with imperfect odometry, and equipped with an uncalibrated camera working in low-visibility conditions reliably traversed over 1.2 km, reducing the initial position error to ∼0.2–0.3 m - see the paper for details.
-
-Rosbags for these trials are available at [Google disc](https://drive.google.com/drive/folders/0Bzbx1Szog6IKSGpZSEZiWDdKNmc).
