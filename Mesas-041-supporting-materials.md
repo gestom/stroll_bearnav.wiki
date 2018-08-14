@@ -31,6 +31,8 @@ Due to the mechanical configuration of the control system, both steering and vel
 The tractor is also equipped with a set of sensors to support autonomy: 4 emergency stop buttons, active front bumper, rotary encoders, Hall sensor for measuring steering angle, set of indicators and switches (including manual/automatic digital input), 2D Lidar SICK LMS100 and a AV3135 Dual Sensor H.264 Day/Night camera.
 The low level electronic components (pedal position, encoders, steering, I/O) are controlled via CAN bus modules, connected to an APU2 computer.
 
+![John deere experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/johndeere.jpg)
+
 
 ### Taros 6x6 combat support UGV
 
@@ -48,8 +50,10 @@ Furthermore, the protocol enables low-level control of individual wheel actuator
 The chosen protocol allowed a quick implementation of a basic ROS driver for the TAROS platform.
 The driver retrieves odometric information from the TAROS middle wheels and utilises a driving mode, which controls the TAROS heading by steering the forward and rear wheels while keeping the middle wheels straight.
 
+[![Taros experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/taros.png)](https://youtu.be/44A4YcfsqVI)
+<b>Click for video of the Taros experiment.</b>
 
-### Thorvald
+### Thorvald agricultural robot
 
 Thorvald is a platform intended for various agricultural scenarios.
 This platform can be equipped with several different modules, which extends the variety.
@@ -57,3 +61,5 @@ It has four wheels, which can be steered and actuated individually and the width
 We have used the standard wheel configuration with the width of the wheel base of 1.5 m.
 All the wheels are equipped with suspension modules, which allows the platform to drive in rough terrain.
 
+
+![Thorvald robot](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/thorwald_bot.jpg)
