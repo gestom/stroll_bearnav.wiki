@@ -1,13 +1,13 @@
 ## Software version
 
-The software version used for the experiments in paper RA-L 17-0862 is from the 30th April 2017 (commit 0f2a2009ee309af6b008523d7d4d7265808efc60)
+The software version used for the experiments in paper is from the 30th April 2017 (commit 0f2a2009ee309af6b008523d7d4d7265808efc60)
 
 ## Experiments
 
-In this page, we provide additional information about the experiments in RA-L 17-0862.
+In this page, we provide additional information about the experiments in IROS - Navigation without localisation: reliable teach and repeat based on the convergence theorem.
 Datasets documenting the following experiments are available at [Google drive](https://drive.google.com/open?id=0Bzbx1Szog6IKZTdhMTNzQ0ZiQlU).
 
-### Proof of concept (Section 4B of RA-L 17-0862)
+### Proof of concept 
 
 To evaluate that the system can correct position errors, we have taught the CAMELEON platform a closed path at the yard of the Charles Square CTU campus.
 
@@ -15,7 +15,7 @@ To evaluate that the system can correct position errors, we have taught the CAME
 
 To demonstrate the interplay between the path profile and vision-based correction, we let the robot autonomously drive using vision and local maps only, then using only odometric info, and both of these combinations. When using only vision or only odometry, the robot diverged from the taught path. Since we hypothesised that the combination of odometric information and vision can suppress position errors, we put the robot ~1.5m away from the taught path and let it traverse the path repeatedly. The results are reported in the paper. 
 
-### Position error model verification (Section 4C of RA-L 17-0862)
+### Position error model verification 
 
 The indoor experiments compare the real system behaviour with the mathematical model of its position error. We used the MMP-5 robot platform equipped with a circular marker, which allows tracking of the robot position. The platform has no odometric system and is equipped with a low resolution, uncalibrated camera. In the first trial, we guided the robot along an oval-shaped path. Then, we displaced the robot 1~m away from the path start and let it autonomously drive several times while recording its position with the circular marker. Videos 1 and 2  show the robot trajectory, view from the robot and matched features.
 
@@ -31,7 +31,7 @@ This trial was performed in a larger hall which means that the average distance 
 [![Second indoor experiment](https://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/pics/indoor_1.jpg)](https://youtu.be/aEMa03LRVDw)
 <b>Click for video of the second indoor experiment - taught path in red, autonomously traversed path in green.</b>
 
-### System robustness (Section 4D of RA-L 17-0862)
+### System robustness
 
 This experiments demonstrated the ability of the system to deal with uneven terrain and variable illumination. For these, we use the CAMELEON platform. There are three trials in this experiment that have the same path at Hostibejk hill near Prague, but they differ in the daytime when they were performed. The first set of trials was performed during the day, the second during evening and the third at nights. For the first trial, we created the map in a clear sky weather and let the robot autonomously drive one month later during a cloudy day. In the second trial, we attached a 4000-lumen searchlight to the robot and let it illuminate the scene by itself.
 
