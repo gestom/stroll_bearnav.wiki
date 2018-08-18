@@ -15,7 +15,6 @@ In this section, we present how to execute scripts to replicate the experiments 
 ### Datasets and code to replicate the prediction experiment:
 
 1. Make sure that you run the relevant experiments from the previous section, especially that the "Summary map" is created (see the `./mesas_2018_exposure/process.sh`.
-1. Download the relevant [datasets]() to some directory.
 1. Get the code, i.e. [experiments_2018_mesas_exposure branch](https://github.com/gestom/stroll_bearnav/tree/experiments_2018_mesas_exposure_predictions) branch from github.
 1. Compile the code and source the workspace.
 1. Edit the `launch/evaluate-predictions.launch` to set a proper folder (the `temporal` folder with the 87 maps).
