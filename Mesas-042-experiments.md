@@ -24,6 +24,10 @@ In this section, we present how to execute scripts to replicate the experiments 
 1. Copy the resulting `FreMen_X` files to the results folder.
 1. Rerun the `./mesas_2018_exposure/evaluate.sh` script for the statistical tests and graph generation.
 
+### Experiment setup overview
+
+[![Cameleon navigation using the plastic, static and adaptive map](https://img.youtube.com/vi/50FNc7pGbxA/0.jpg)](https://www.youtube.com/watch?v=50FNc7pGbxA)
+
 ### References
 1. L.Halodova, E.Dvorakova, F.Majer, J.Ulrich, T.Vintr, K.Kusumam, T.Krajnik: <b>[Adaptive image processing methods for outdoor autonomous vehicles.](papers/mesas042.pdf)</b> In Modelling and Simulation for Autonomous
 Systems (MESAS), 2018, in review. [[bibtex](files/mesas042.bib)]
