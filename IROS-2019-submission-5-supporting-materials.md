@@ -1,8 +1,6 @@
-# Datasets and code to replicate experiments of Krajnik et al.: Predictive and adaptive maps for long-term visual navigation in changing environments
+### Datasets and code to replicate experiments of Krajnik et al.: Predictive and adaptive maps for long-term visual navigation in changing environments
 
 In this section, we present how to execute scripts to replicate the experiments performed.
-
-### Datasets and code to replicate adaptation experiments:
 
 1. Download [datasets]() to some directory. 
 1. Get the code, i.e. [iros_2019_pred_ada_map](https://github.com/gestom/stroll_bearnav/tree/iros_2019_pred_ada_map) branch from github.
