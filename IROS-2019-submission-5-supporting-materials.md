@@ -10,6 +10,6 @@ In this section, we present how to execute scripts to replicate the experiments 
 1. Execute the script _process.sh_, which is stored in a folder _/iros\_2019\_pred\_ada_map_. The first argument is the dataset directory. Make sure it is without the last slash. For example `./iros_2019_pred_ada_map/process.sh ~/datasets`
 1. Results (also graphs) can be found in the created folder _results_. 
 
-### Experiment setup overview
+### Example of plastic, static and adaptive map performance
 
 [![Cameleon navigation using the plastic, static and adaptive map](https://img.youtube.com/vi/50FNc7pGbxA/0.jpg)](https://www.youtube.com/watch?v=50FNc7pGbxA)
