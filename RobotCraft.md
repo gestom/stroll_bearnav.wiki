@@ -37,8 +37,8 @@ The version presented here is described in [[5,6](#references)] and it allows to
 1. You should see an image with the detected features and a graph with the ROS nodes.
 1. Examine the graph of the ROS nodes and the topics used for communication.
 1. Find the `mapper` client gui and create a map by entering its name, e.g. `A` inside of the parentheses behind the `fileName`. Then click `Send goal`, wait for feedback (you should see something like `500 features saved at distance 0.000` and then click `Cancel goal`.
-1. When creating the map, make sure that you have enough features on stationary objects.
-1. Terminate the mapping (e.g. by CTRL-C in the terminal you launched it from).
+1. When creating the map, make sure that you have enough features on stationary objects. You can retry the map building simply by clicking again on the `Send goal`.
+1. Once you have a good map, terminate the mapping (e.g. by CTRL-C in the terminal you launched it from).
 
 #### Test the navigation:
 1. Source your environment: `source ~/bearnav_ws/devel/setup.bash`
