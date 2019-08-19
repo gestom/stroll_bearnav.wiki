@@ -9,13 +9,14 @@ The version presented here is described in [[5,6](#references)] and it allows to
 ## Prerequisities - before the seminar 
 
 1. You should install Ubuntu 16 with ROS kinetic or Ubuntu 18 with ROS melodic.
-2. Also, you should install other prerequisities: `sudo apt install git`.
+1. Make sure your system is up to date: `sudo apt update`
+1. Also, you should install other prerequisities: `sudo apt install git`.
 
-## Installation - before or during the seminar  
+## Installation - before or during the seminar
 
 ### Prepare your environment and switch to it:
 
-1. `cd `, `mkdir -p ~/bearnav_ws/src`, `cd ~/bearnav_ws/src`, `catkin_init_workspace`
+1. Run the following commands in separate: `cd `, `mkdir -p ~/bearnav_ws/src`, `cd ~/bearnav_ws/src`, `catkin_init_workspace`
 
 #### Make your usb camera work:
 1. Clone the usb_cam ROS driver: `git clone https://github.com/gestom/usb_cam.git`
@@ -23,7 +24,7 @@ The version presented here is described in [[5,6](#references)] and it allows to
 1. Source your environment: `source devel/setup.bash`
 1. Make your camera easy to access: `sudo chmod 777 /dev/video0`
 1. Run the camera node: `roslaunch usb_cam usb_cam-test.launch`
-1. You should see a live feed from your camera. If yes, you can terminate the programme.
+1. You should see a live feed from your camera. If yes, you can terminate the program (by ctrl-c'ing).
 
 #### Make the `stroll_bearnav` package work:
 1. `cd ~/bearnav_ws/src`
@@ -36,6 +37,7 @@ The version presented here is described in [[5,6](#references)] and it allows to
 1. You should see an image with the detected features and a graph with the ROS nodes.
 1. Examine the graph of the ROS nodes and the topics used for communication.
 1. Find the `mapper` client gui and create a map by entering its name, e.g. `A` inside of the parentheses behind the `fileName`. Then click `Send goal`, wait for feedback (you should see something like `500 features saved at distance 0.000` and then click `Cancel goal`.
+1. When creating the map, make sure that you have enough features on stationary objects.
 1. Terminate the mapping (e.g. by CTRL-C in the terminal you launched it).
 
 #### Test the navigation:
