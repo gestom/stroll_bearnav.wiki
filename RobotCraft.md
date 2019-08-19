@@ -32,7 +32,7 @@ The version presented here is described in [[5,6](#references)] and it allows to
 1. Compile it: `cd ..`, `catkin_make`
 
 #### Test the mapping:
-1. Source your environment: `source devel/setup.bash`
+1. Source your environment: `source ~/bearnav_ws/devel/setup.bash`
 1. Run the mapping: `roslaunch stroll_bearnav stroll-map.launch`
 1. You should see an image with the detected features and a graph with the ROS nodes.
 1. Examine the graph of the ROS nodes and the topics used for communication.
@@ -41,7 +41,7 @@ The version presented here is described in [[5,6](#references)] and it allows to
 1. Terminate the mapping (e.g. by CTRL-C in the terminal you launched it from).
 
 #### Test the navigation:
-1. Source your environment: `source devel/setup.bash`
+1. Source your environment: `source ~/bearnav_ws/devel/setup.bash`
 1. Run the mapping: `roslaunch stroll_bearnav stroll-nav.launch`
 1. Examine the graph of the ROS nodes and the topics used for communication.
 1. Now find the `loadMap` gui, enter the map name (e.g. `A`) in the prefix and click `Send goal`
