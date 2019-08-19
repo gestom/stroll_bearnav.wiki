@@ -24,28 +24,29 @@ The version presented here is described in [[5,6](#references)] and it allows to
 1. Source your environment: `source devel/setup.bash`
 1. Make your camera easy to access: `sudo chmod 777 /dev/video0`
 1. Run the camera node: `roslaunch usb_cam usb_cam-test.launch`
-1. You should see a live feed from your camera. If yes, you can terminate the program (by ctrl-c'ing).
+1. You should see a live feed from your camera. If yes, you can terminate the program (e.g. by CTRL-C in the terminal you launched it from).
 
 #### Make the `stroll_bearnav` package work:
 1. `cd ~/bearnav_ws/src`
 1. Clone the stroll_bearnav package: `git clone --branch coimbra_2019 https://github.com/gestom/stroll_bearnav.git`
 1. Compile it: `cd ..`, `catkin_make`
-1. Source your environment: `source devel/setup.bash`
 
 #### Test the mapping:
+1. Source your environment: `source devel/setup.bash`
 1. Run the mapping: `roslaunch stroll_bearnav stroll-map.launch`
 1. You should see an image with the detected features and a graph with the ROS nodes.
 1. Examine the graph of the ROS nodes and the topics used for communication.
 1. Find the `mapper` client gui and create a map by entering its name, e.g. `A` inside of the parentheses behind the `fileName`. Then click `Send goal`, wait for feedback (you should see something like `500 features saved at distance 0.000` and then click `Cancel goal`.
 1. When creating the map, make sure that you have enough features on stationary objects.
-1. Terminate the mapping (e.g. by CTRL-C in the terminal you launched it).
+1. Terminate the mapping (e.g. by CTRL-C in the terminal you launched it from).
 
 #### Test the navigation:
+1. Source your environment: `source devel/setup.bash`
 1. Run the mapping: `roslaunch stroll_bearnav stroll-nav.launch`
 1. Examine the graph of the ROS nodes and the topics used for communication.
 1. Now find the `loadMap` gui, enter the map name (e.g. `A`) in the prefix and click `Send goal`
 1. Start the navigation by clicking `Send goal` in the `navigator` gui.
-1. Test how the image features' match between the map and the current view reflect the pan of the camera.
+1. Test how the image features' matches between the map and the current view reflect the pan of the camera. In the navigation client window, you should see information about the map and current image displacements.
 
 A detailed system description is provided in [[5](#references)], theoretical foundations are in [[6](#references)], experiments are described in [[2](#references)].
 
