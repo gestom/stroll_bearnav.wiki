@@ -47,7 +47,7 @@ The version presented here is described in [[5,6](#references)] and it allows to
 
 A detailed system description is provided in [[5](#references)], theoretical foundations are in [[6](#references)], experiments are described in [[2](#references)].
 
-The software is free to use for non-commercial applications. If you use it for your research, please cite [[2](#references)] and [[6](#references)]. If you would like to use it to make money, drop [[me](tomas.krajnik@agents.fel.cvut.cz)] an email and we will strike a deal.
+The software is free to use for non-commercial applications. If you use it for your research, please cite [[2](#references)] and [[6](#references)]. If you would like to use it to make money, drop me <i>tomas.krajnik@agents.fel.cvut.cz</i> an email and we will strike a deal.
 
 #### References
 1. T.Krajnik, L.Preucil: <b>[A simple visual navigation system with convergence property.](http://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/papers/convergence.pdf)</b>In European Robotics Symposium, 2008. [[bibtex](http://raw.githubusercontent.com/wiki/gestom/stroll_bearnav/files/convergence.bib)]
