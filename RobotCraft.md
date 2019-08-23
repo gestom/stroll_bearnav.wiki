@@ -12,7 +12,7 @@ The version presented here is described in [[5,6](#references)] and it allows to
 1. Make sure your system is up to date: `sudo apt update`
 1. Also, you should install other prerequisities: `sudo apt install git`.
 
-## Installation - before or during the seminar
+## Make your USB camera work - preferably before the seminar
 
 ### Prepare your environment and switch to it:
 
@@ -25,6 +25,8 @@ The version presented here is described in [[5,6](#references)] and it allows to
 1. Make your camera easy to access: `sudo chmod 777 /dev/video0`
 1. Run the camera node: `roslaunch usb_cam usb_cam-test.launch`
 1. You should see a live feed from your camera. If yes, you can terminate the program (e.g. by CTRL-C in the terminal you launched it from).
+
+## Compile and test BearNav: during the seminar
 
 #### Make the `stroll_bearnav` package work:
 1. `cd ~/bearnav_ws/src`
